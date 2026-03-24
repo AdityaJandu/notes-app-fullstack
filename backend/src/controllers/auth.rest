@@ -1,0 +1,17 @@
+### Login Endpoint:
+POST http://localhost:5001/api/auth/login 
+content-type: application/json
+
+{
+   "email": "user@gmail.com",
+   "password": "password123"
+}
+
+### Register Endpoint:
+POST http://localhost:5001/api/auth/register
+content-type: application/json  
+
+{
+   "email": "user@gmail.com",
+   "password": "password123"
+}

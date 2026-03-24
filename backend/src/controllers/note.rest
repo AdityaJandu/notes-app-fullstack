@@ -1,0 +1,18 @@
+### Login Endpoint:
+POST http://localhost:5001/api/notes/
+content-type: application/json
+
+{
+   "title": "First Note",
+   "content": "This is my first note",
+   "userId": "69c2cccf2a5a0e17776f1469"
+}
+
+### Register Endpoint:
+POST http://localhost:5001/api/auth/register
+content-type: application/json  
+
+{
+   "email": "user@gmail.com",
+   "password": "password123"
+}
