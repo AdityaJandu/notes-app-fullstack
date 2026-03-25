@@ -51,7 +51,7 @@ export const SignInView = () => {
         try {
             await login(data.email, data.password);
 
-            router.replace("/dashboard");
+            router.push("/");
         } catch (error) {
             console.log(error);
             setError((error as Error).message || "An error occurred during sign-in. Please try again.");
@@ -60,13 +60,6 @@ export const SignInView = () => {
         }
     }
 
-    if (loading) {
-        return (
-            <div className="flex items-center justify-center h-full">
-                <Spinner />
-            </div>
-        );
-    }
     return (
         <div className="flex flex-col p-6">
             <Card className="overflow-hidden p-0">
@@ -122,12 +115,12 @@ export const SignInView = () => {
 
                                 {loading && <Button disabled size="sm">
                                     <Spinner />
-                                    Signing up...
+                                    Signing in...
                                 </Button>
                                 }
 
                                 {!loading && <Button type="submit"  >
-                                    Sign up
+                                    Sign in
                                 </Button>}
 
                                 <div className="after:border-border relative text-center text-sm after:absolute after:inset-0 after:top-1/2 after:z-0 after:flex after:items-center after:border-t">

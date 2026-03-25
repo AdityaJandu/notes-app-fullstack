@@ -9,8 +9,7 @@ const Page = async () => {
 
     if (token) {
         // If token exists, redirect to dashboard:
-        redirect("/dashboard");
-
+        redirect("/");
     }
 
 

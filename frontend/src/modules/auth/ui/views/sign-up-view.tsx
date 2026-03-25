@@ -56,7 +56,7 @@ export const SignUpView = () => {
         try {
             await register(data.email, data.password);
 
-            router.replace("/dashboard");
+            router.push("/");
         } catch (err) {
             console.log(err);
             setError((err as Error).message || "An error occurred during registration. Please try again.");
@@ -66,13 +66,6 @@ export const SignUpView = () => {
 
     };
 
-    if (loading) {
-        return (
-            <div className="flex items-center justify-center h-full">
-                <Spinner />
-            </div>
-        );
-    }
 
     return (
         <div className="flex flex-col p-6">

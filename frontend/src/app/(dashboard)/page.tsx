@@ -1,3 +1,4 @@
+import { DashboardView } from "@/modules/dashboard/ui/views/dashboard-view";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
@@ -10,7 +11,7 @@ const Page = async () => {
     }
 
     return (
-        <h1>Hello</h1>
+        <DashboardView />
     );
 };
 

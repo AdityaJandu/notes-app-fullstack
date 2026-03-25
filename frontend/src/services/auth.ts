@@ -17,3 +17,9 @@ export const register = async (email: string, password: string) => {
         body: JSON.stringify({ email, password }),
     });
 };
+
+export const logout = () => {
+    return api("/auth/logout", {
+        method: "POST",
+    });
+};
