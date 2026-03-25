@@ -4,16 +4,14 @@ import { Button } from "@/components/ui/button";
 import { logout } from "@/services/auth";
 import { useRouter } from "next/navigation";
 import { NoteCard } from "../../../notes/ui/components/note-card";
-import { getAllNotes } from "@/services/notes";
+import { getAllNotes, deleteNote } from "@/services/notes";
 import * as z from "zod";
 import { useEffect, useState } from "react";
-import { CreateNoteView } from "../../../notes/ui/views/create-note-view";
-import { ResponsiveDialog } from "@/components/self/responsive-dialog";
 import { LoadingState } from "@/components/self/loading-state";
 import { ErrorState } from "@/components/self/error-state";
 import { EmptyState } from "@/components/self/empty-state";
 
-// ✅ Schema for array of notes
+// Schema for array of notes
 const noteSchema = z.array(
     z.object({
         id: z.string(),
@@ -23,7 +21,7 @@ const noteSchema = z.array(
     })
 );
 
-// ✅ Type from schema
+// Type from schema
 type NoteType = z.infer<typeof noteSchema>;
 
 export const DashboardView = () => {
@@ -64,6 +62,18 @@ export const DashboardView = () => {
         }
     };
 
+    // Delete Note:
+    const handleDeleteNote = async (noteId: string) => {
+        try {
+            await deleteNote(noteId);
+        } catch (error) {
+            console.log(error);
+        } finally {
+            // Optimistically update the UI by removing the note from the list
+            setData((prevData) => prevData.filter((note) => note.id !== noteId));
+        }
+    };
+
     if (loading) {
         return (
             <LoadingState title="Loading your notes..." description="Please wait while we fetch your notes from the server." />
@@ -98,7 +108,7 @@ export const DashboardView = () => {
                             content={note.content}
                             createdAt={note.createdAt}
                             onEdit={() => router.push(`/notes/edit-note/${note.id}`)}
-                        // onDelete={() => router.push(`/notes/${note.id}`)}
+                            onDelete={() => handleDeleteNote(note.id)}
                         />
                     ))}
                 </div>

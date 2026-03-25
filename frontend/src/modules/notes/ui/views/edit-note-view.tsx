@@ -44,7 +44,6 @@ export const EditNoteView = ({ noteId }: EditNoteViewProps) => {
     const [error, setError] = useState<string | null>(null);
     const [loading, setLoading] = useState<boolean>(false);
 
-    const [note, setNote] = useState<z.infer<typeof formSchema> | null>(null);
 
 
 
@@ -61,10 +60,7 @@ export const EditNoteView = ({ noteId }: EditNoteViewProps) => {
                 form.setValue("title", response.note.title);
                 form.setValue("content", response.note.content);
 
-                setNote({
-                    title: response.note.title,
-                    content: response.note.content,
-                });
+
             } catch (error) {
                 setError((error as Error).message || "An error occurred while fetching the note. Please try again.");
             } finally {
